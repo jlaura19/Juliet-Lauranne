@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <meta name="description" content="Juliet, software engineering student in Nairobi: projects, services and contact.">
 <link rel="preload" as="image" href="images/frames/f12.webp">
 <title>Juliet — Software engineer portfolio</title>
@@ -14,9 +15,13 @@
 :root{
   color-scheme:light;
   --o:#E2511C;--o2:#B03A1A;--bg:#F5F5F5;--ink:#0B0B0B;--grey:#5E5E5E;--soft:#E7E7E7;--line:rgba(11,11,11,.07);
+  --k:#0B0B0B;--card:#fff;--btn:#E2E2E2;--field:#fafafa;--rule:var(--rule);--tagc:#4a4a4a;--okbg:#fff4ef;
   --pad:clamp(16px,4vw,40px);--navh:68px;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
+html[data-theme=dark]{color-scheme:dark;--bg:#101010;--ink:#EDEDED;--grey:#A6A6A6;--soft:#1E1E1E;--line:rgba(255,255,255,.05);
+  --k:#050505;--card:#1A1A1A;--btn:#262626;--field:#161616;--rule:rgba(255,255,255,.14);--tagc:#cfcfcf;--okbg:#26150e}
+body{transition:background .3s,color .3s}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -25,7 +30,7 @@ a{color:inherit}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--o);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip:focus{position:fixed;z-index:100;left:12px;top:12px;width:auto;height:auto;clip:auto;padding:12px 16px;background:var(--ink);color:#fff;border:0}
+.skip:focus{position:fixed;z-index:100;left:12px;top:12px;width:auto;height:auto;clip:auto;padding:12px 16px;background:var(--k);color:#fff;border:0}
 button.talk{border:0;text-align:left;cursor:pointer;width:100%;font:inherit}
 .pform{display:grid;gap:18px;max-width:860px}
 .wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--pad)}
@@ -44,11 +49,11 @@ h3{font-size:clamp(1.3rem,2.2vw,1.7rem);letter-spacing:-.04em;line-height:1}
 p{margin:0}
 .lead{font-size:clamp(1rem,1.3vw,1.1rem);color:var(--grey);max-width:60ch;line-height:1.55}
 .muted{color:var(--grey)}
-.tag{display:inline-flex;align-items:center;gap:8px;align-self:start;justify-self:start;background:var(--soft);color:#4a4a4a;font-size:13px;font-weight:600;padding:6px 11px;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:8px;align-self:start;justify-self:start;background:var(--soft);color:var(--tagc);font-size:13px;font-weight:600;padding:6px 11px;white-space:nowrap}
 .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--o)}
 .dark .tag{background:#1d1d1d;color:#bdbdbd}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{border:1px solid rgba(11,11,11,.16);padding:4px 10px;font-size:13px;font-weight:600}
+.chips span{border:1px solid var(--rule);padding:4px 10px;font-size:13px;font-weight:600}
 .dark .chips span{border-color:#333;color:#ccc}
 
 section{padding-block:clamp(64px,10vw,140px)}
@@ -57,7 +62,7 @@ section{padding-block:clamp(64px,10vw,140px)}
 @media(min-width:900px){.shead{grid-template-columns:200px 1fr;gap:32px}.shead>div{display:grid;gap:18px}}
 
 /* buttons */
-.btn{display:inline-flex;align-items:stretch;min-height:50px;background:#E2E2E2;border:0;border-left:4px solid var(--o);color:var(--ink);text-decoration:none;font-weight:700;cursor:pointer;transition:background .25s,color .25s;padding:0}
+.btn{display:inline-flex;align-items:stretch;min-height:50px;background:var(--btn);border:0;border-left:4px solid var(--o);color:var(--ink);text-decoration:none;font-weight:700;cursor:pointer;transition:background .25s,color .25s;padding:0}
 .btn .t{display:flex;align-items:center;padding:0 20px}
 .btn .ar{width:50px;display:grid;place-items:center;background:var(--o);color:#fff;transition:background .25s}
 .btn .ar svg{width:18px;height:18px;transition:transform .3s var(--ease)}
@@ -67,7 +72,7 @@ section{padding-block:clamp(64px,10vw,140px)}
 .btn.dark-btn{background:#1b1b1b;color:#fff}
 
 /* frames */
-.frame{display:block;background:#fff;padding:10px;text-decoration:none;color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.04),0 16px 32px -22px rgba(80,30,10,.35)}
+.frame{display:block;background:var(--card);padding:10px;text-decoration:none;color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.04),0 16px 32px -22px rgba(80,30,10,.35)}
 .frame{padding:8px}
 .frame .cap{display:flex;justify-content:space-between;gap:12px;padding:10px 4px 2px;font-size:13px;font-weight:700}
 .frame .cap span:last-child{color:var(--grey);font-weight:600}
@@ -102,7 +107,7 @@ section{padding-block:clamp(64px,10vw,140px)}
 .nav.solid{background:var(--o)}
 .navin{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{font-weight:900;font-size:24px;letter-spacing:-.05em;text-decoration:none}
-.logo span{color:var(--ink)}
+.logo span{color:var(--k)}
 .nav:not(.solid) .logo span{color:#ffb38f}
 .links{display:none;gap:30px;font-weight:600}
 .links a{text-decoration:none;position:relative;padding:6px 0}
@@ -153,7 +158,7 @@ section{padding-block:clamp(64px,10vw,140px)}
 .hero-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;padding-bottom:28px}
 .hero-card{width:100%}
 .hero-card .ph{aspect-ratio:16/10}
-.talk{display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;padding:16px;text-decoration:none;min-height:108px;transition:background .3s}
+.talk{display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:var(--k);color:#fff;padding:16px;text-decoration:none;min-height:108px;transition:background .3s}
 .talk small{color:#aaa;font-size:13px}
 .talk strong{display:flex;justify-content:space-between;align-items:end;font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1}
 .talk strong i{width:40px;height:40px;background:var(--o);display:grid;place-items:center;font-style:normal}
@@ -197,17 +202,17 @@ form .btn{justify-self:start}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:500px;width:100%;justify-self:end}
 .two .frame:last-child{margin-top:40px}
 @media(min-width:900px){.impact-grid{grid-template-columns:1.1fr .9fr;gap:60px;align-items:end}}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(11,11,11,.14);margin-top:clamp(40px,6vw,80px)}
-.stat{padding:24px 16px 24px 0;border-bottom:1px solid rgba(11,11,11,.14)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);margin-top:clamp(40px,6vw,80px)}
+.stat{padding:24px 16px 24px 0;border-bottom:1px solid var(--rule)}
 .stat b{display:block;font-size:clamp(2.4rem,5vw,4.2rem);font-weight:900;letter-spacing:-.06em;line-height:.9}
 .stat b sup{font-size:.4em;color:var(--o);vertical-align:top}
-.stat span{font-size:14px;color:var(--grey);font-weight:600}
-@media(min-width:800px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat{padding-left:16px;border-left:1px solid rgba(11,11,11,.14)}.stat:first-child{border-left:0;padding-left:0}}
+.stat>span{font-size:14px;color:var(--grey);font-weight:600}
+@media(min-width:800px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat{padding-left:16px;border-left:1px solid var(--rule)}.stat:first-child{border-left:0;padding-left:0}}
 .outline b{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
 
 /* services rows */
-.srow{display:grid;gap:16px;padding:22px 0;border-top:1px solid rgba(11,11,11,.14);transition:background .3s}
-.srow:last-child{border-bottom:1px solid rgba(11,11,11,.14)}
+.srow{display:grid;gap:16px;padding:22px 0;border-top:1px solid var(--rule);transition:background .3s}
+.srow:last-child{border-bottom:1px solid var(--rule)}
 .srow .num{font-weight:800;color:var(--o);font-size:15px}
 .srow p{color:var(--grey);margin:12px 0 16px;max-width:52ch}
 .srow .frame{max-width:260px}
@@ -235,7 +240,7 @@ form .btn{justify-self:start}
 
 /* process */
 .process{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.pcard{background:var(--ink);color:#fff;padding:22px;min-height:230px;display:flex;flex-direction:column;gap:14px;transition:transform .4s var(--ease)}
+.pcard{background:var(--k);color:#fff;padding:22px;min-height:230px;display:flex;flex-direction:column;gap:14px;transition:transform .4s var(--ease)}
 .pcard:hover{transform:translateY(-6px)}
 .pcard .ic{width:44px;height:44px;background:var(--o);display:grid;place-items:center;margin-bottom:auto}
 .pcard .ic svg{width:26px;height:26px}
@@ -244,10 +249,10 @@ form .btn{justify-self:start}
 
 /* bento */
 .bento{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.bento>*{background:#fff;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:168px}
+.bento>*{background:var(--card);padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:168px}
 .bento .big b{font-size:clamp(2.6rem,5vw,4.2rem);font-weight:900;letter-spacing:-.06em;line-height:.85}
 .bento .o{background:var(--o);color:#fff}
-.bento .k{background:var(--ink);color:#fff}
+.bento .k{background:var(--k);color:#fff}
 .bento .k p,.bento .o p{color:rgba(255,255,255,.82)}
 .bento h3{font-size:clamp(1.2rem,1.8vw,1.5rem)}
 .bento p{color:var(--grey);font-size:15px}
@@ -271,21 +276,21 @@ form .btn{justify-self:start}
 .banner .wrap{position:relative;display:grid;gap:36px}
 .banner h2{font-size:clamp(2.2rem,5.6vw,4.6rem)}
 @media(min-width:960px){.banner .wrap{grid-template-columns:1fr 400px;align-items:center}}
-.card{background:#fff;color:var(--ink);padding:clamp(18px,2.4vw,28px);display:grid;gap:14px}
+.card{background:var(--card);color:var(--ink);padding:clamp(18px,2.4vw,28px);display:grid;gap:14px}
 .card h3{font-size:1.6rem}
 
 /* forms */
 label{display:grid;gap:6px;font-size:14px;font-weight:700}
-input,textarea{width:100%;font-size:16px;padding:13px 14px;border:1px solid rgba(11,11,11,.18);background:#fafafa;border-radius:0}
+input,textarea{width:100%;font-size:16px;padding:13px 14px;border:1px solid var(--rule);background:var(--field);border-radius:0}
 textarea{min-height:120px;resize:vertical}
 input:focus,textarea:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 3px rgba(226,81,28,.18)}
 .note{font-size:13px;color:var(--grey)}
 .status{font-size:14px;line-height:1.5;display:grid;gap:10px}
 .status:empty{display:none}
-.status .ok{border-left:4px solid var(--o);padding:10px 12px;background:#fff4ef;color:var(--ink)}
+.status .ok{border-left:4px solid var(--o);padding:10px 12px;background:var(--okbg);color:var(--ink)}
 .status textarea{min-height:110px;font-size:14px}
 .minibtn{justify-self:start;border:1px solid currentColor;background:transparent;padding:8px 14px;font-weight:700;cursor:pointer;min-height:40px}
-.dark{background:var(--ink);color:#fff}
+.dark{background:var(--k);color:#fff}
 .dark .lead,.dark .muted{color:#a9a9a9}
 .dark input,.dark textarea{background:#151515;border-color:#333;color:#fff}
 .dark .note{color:#999}
@@ -303,7 +308,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 3
 .foot ul a{text-decoration:none}
 .foot ul a:hover{color:var(--o)}
 .giant{font-weight:900;text-transform:uppercase;letter-spacing:-.065em;line-height:.78;color:var(--ink);margin:0 0 -.04em}
-.bar{background:var(--ink);color:#bbb;font-size:13px}
+.bar{background:var(--k);color:#bbb;font-size:13px}
 .bar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:16px}
 .bar button{background:none;border:0;color:#fff;cursor:pointer;font-weight:700;padding:0}
 
@@ -324,10 +329,19 @@ input:focus,textarea:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 3
 .career{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
 .career .ph{aspect-ratio:4/5}
 .career .role{font-size:15px;font-weight:700;padding:6px 4px 0}
+.career .rdesc{font-size:14px;color:var(--grey);padding:4px 4px 0}
+.hrow{display:grid;gap:10px;padding:22px 0;border-top:1px solid var(--rule)}
+.hrow:last-child{border-bottom:1px solid var(--rule)}
+.hrow .num{font-weight:800;color:var(--o);font-size:14px}
+.hrow .hrole{font-weight:700;font-size:14px;margin:8px 0 6px}
+.hrow p:last-child{color:var(--grey);max-width:64ch}
+.hlink{font-weight:700;color:var(--o);text-decoration:none;font-size:14px;align-self:start}
+.hlink:hover{text-decoration:underline}
+@media(min-width:900px){.hrow{grid-template-columns:150px 1fr 120px;gap:32px}.hlink{justify-self:end}}
 
 /* accordion */
-.acc{border-top:1px solid rgba(11,11,11,.14)}
-.acc-i{border-bottom:1px solid rgba(11,11,11,.14)}
+.acc{border-top:1px solid var(--rule)}
+.acc-i{border-bottom:1px solid var(--rule)}
 .acc-b{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;text-align:left;padding:20px 0;font-weight:800;font-size:clamp(1.02rem,1.4vw,1.18rem);letter-spacing:-.02em;cursor:pointer;min-height:44px}
 .acc-b i{flex:none;width:36px;height:36px;display:grid;place-items:center;background:var(--soft);font-style:normal;font-size:22px;transition:transform .35s var(--ease),background .3s,color .3s}
 .acc-b[aria-expanded=true] i{transform:rotate(45deg);background:var(--o);color:#fff}
@@ -340,7 +354,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 3
 
 /* services page */
 .stack{display:grid;gap:24px}
-.scard{background:#fff;padding:clamp(20px,2.8vw,34px);display:grid;gap:22px;box-shadow:0 -10px 40px -20px rgba(0,0,0,.18)}
+.scard{background:var(--card);padding:clamp(20px,2.8vw,34px);display:grid;gap:22px;box-shadow:0 -10px 40px -20px rgba(0,0,0,.18)}
 .scard .num{font-weight:800;color:var(--o)}
 .scard h2{font-size:clamp(1.9rem,4.4vw,3.6rem);transition:color .4s}
 .scard.on h2{color:var(--o)}
@@ -358,10 +372,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 3
 .tile svg{width:26px;height:26px;color:var(--o)}
 .tile b{display:block;font-size:13px;color:var(--grey);margin-bottom:4px}
 .tile span{font-weight:800;font-size:clamp(.98rem,1.3vw,1.1rem);letter-spacing:-.02em;overflow-wrap:anywhere}
-@media(max-width:420px){.tiles{grid-template-columns:1fr}}
+.tiles>.tile:last-child:nth-child(odd){grid-column:span 2}
+@media(max-width:420px){.tiles{grid-template-columns:1fr}.tiles>.tile:last-child:nth-child(odd){grid-column:auto}}
 
 /* project detail */
-.pd-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(11,11,11,.14);border:1px solid rgba(11,11,11,.14);margin-top:30px}
+.pd-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:30px}
 .pd-meta div{background:var(--bg);padding:16px}
 .pd-meta b{display:block;font-size:12px;color:var(--grey);margin-bottom:4px}
 @media(min-width:800px){.pd-meta{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -375,8 +390,18 @@ input:focus,textarea:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 3
 .pd-body p,.pd-body li{color:var(--grey)}
 .pd-body ul{margin:0;padding-left:18px;display:grid;gap:8px}
 .gallery{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.gallery.shots{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),260px));justify-content:center}
+.gallery.shots .ph{aspect-ratio:656/1600}
+.gallery.shots .ph img{object-position:50% 0}
+.gallery.shots .cap span:last-child,.gallery.wides .cap span:last-child{white-space:nowrap}
+.gallery.wides{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:20px;max-width:1100px;margin-inline:auto}
+.gallery.wides .ph{aspect-ratio:16/10;background:#fbf8f4}
+.gallery.wides .ph img{object-fit:contain;object-position:50% 50%}
+.ph.shot{background:#f2f2ec}
+.ph.photo.shot img{object-position:50% 45%}
+.pd-hero .vid video{display:block;width:100%;aspect-ratio:16/9;background:#f2f2ec}
 .links-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.next{display:block;text-decoration:none;background:var(--ink);color:#fff;padding-block:clamp(50px,8vw,100px)}
+.next{display:block;text-decoration:none;background:var(--k);color:#fff;padding-block:clamp(50px,8vw,100px)}
 .next small{color:#999;font-weight:700}
 .next .mega{transition:color .3s}
 .next:hover .mega{color:var(--o)}
@@ -402,6 +427,27 @@ input:focus,textarea:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 3
   .marquee{overflow-x:auto}
 }
 @media(max-width:899px){.scard{position:static}}
+/* currently building */
+.live{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.lcard{background:var(--card);padding:20px;display:flex;flex-direction:column;gap:12px;min-height:210px;border-top:3px solid var(--o)}
+.lcard h3{font-size:1.25rem;text-transform:capitalize;overflow-wrap:anywhere}
+.lhead{font-size:13px;font-weight:700;color:var(--grey);display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--o)}
+.dot.hot{box-shadow:0 0 0 0 rgba(226,81,28,.6);animation:pulse 1.8s ease-out infinite}
+.ldesc{color:var(--grey);font-size:15px;flex:1}
+.lfoot{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;font-weight:700}
+.lfoot span{color:var(--grey)}
+.lfoot a{text-decoration:none;color:var(--o)}
+.lfoot a:hover{text-decoration:underline}
+@keyframes pulse{to{box-shadow:0 0 0 10px rgba(226,81,28,0)}}
+/* theme toggle */
+.navr{display:flex;align-items:center;gap:2px}
+.theme{width:44px;height:44px;border:0;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.theme svg{width:21px;height:21px}
+.theme .sun,[data-theme=dark] .theme .moon{display:none}
+[data-theme=dark] .theme .sun{display:block}
+[data-theme=dark] .frame{box-shadow:0 1px 0 rgba(255,255,255,.03),0 16px 32px -22px rgba(0,0,0,.8)}
+[data-theme=dark] .lfoot a{color:#ff7a45}
 </style>
 </head>
 <body>
@@ -414,7 +460,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 3
     <nav class="links" aria-label="Main">
       <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a>
     </nav>
+    <div class="navr">
+    <button class="theme" id="theme" type="button" aria-pressed="false" aria-label="Dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg></button>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
@@ -429,8 +478,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 3
     <aside class="minfo">
       <p><b>Based in</b>Nairobi, Kenya · remote-friendly</p>
       <p><b>Local time</b><span class="clock">--:--</span> EAT (UTC+3)</p>
-      <p><b>Open to</b>Internships, collaborative projects and learning by building</p>
+      <p><b>Looking for</b>A software engineering internship or graduate role, and collaborative projects</p>
+      <p><b>Email</b><a href="mailto:julielauranne84@gmail.com">julielauranne84@gmail.com</a></p>
       <p><b>Code</b><a href="https://github.com/jlaura19" target="_blank" rel="noopener">github.com/jlaura19</a></p>
+      <p><b>LinkedIn</b><a href="https://www.linkedin.com/in/juliet-lauranne" target="_blank" rel="noopener">linkedin.com/in/juliet-lauranne</a></p>
     </aside>
   </div>
 </div>
@@ -442,9 +493,16 @@ input:focus,textarea:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 3
 <script>
 {
 const PORTRAIT = "images/portrait.webp";
+const PHOTO = "images/juliet.webp";
+const WORK = "images/at-work.webp";
+const PHOTO_ALT = "Juliet in a black dress and glasses, standing against a light grey studio background";
+const WORK_ALT = "Juliet and fellow students gathered around laptops in a bright study space, one pointing at a screen";
+const LINKEDIN = "https://www.linkedin.com/in/juliet-lauranne";
 const FRAME0 = "images/frames/f12.webp";
 const YEAR = 2026;
 const GH = "https://github.com/jlaura19";
+const EMAIL = "julielauranne84@gmail.com";
+const GH_USER = "jlaura19";
 
 /* ---------- content (facts only) ---------- */
 const projects = [
@@ -452,69 +510,119 @@ const projects = [
     brief:"Helps Kenyan borrowers check a digital loan app before installing it or borrowing: what a loan really costs, which risky phone permissions it asks for, and whether the lender appears in the Central Bank of Kenya digital credit provider directory.",
     did:["Built a FastAPI backend with a loan cost calculator, an APK permission scanner (Androguard) and a fuzzy licence check against the CBK directory","Used Google Gemini to explain the combined result in plain English or Kiswahili, sending it only calculated summaries","Made the React + Vite front end mobile-first and installable as a progressive web app for low-end Android phones","Added private reporting that strips phone numbers and emails before saving"],
     result:"Built for GenHacks 2026 (AI, Agentic Systems, Cybersecurity and Dev Tools track). The app is live on Vercel and the API on Render.",
-    live:"https://hustler-shield.vercel.app", repo:GH+"/hustler-shield" },
+    live:"https://hustler-shield.vercel.app", repo:GH+"/hustler-shield",
+    cover:"images/hustler-shield/cover.webp", coverAlt:"Hustler Shield title card: check a loan app before you borrow, with three steps: true cost, app permissions and licence check",
+    video:"images/hustler-shield/demo.mp4", videoLen:"2:21",
+    shots:[
+      {src:"images/hustler-shield/cost.webp", cap:"Know the real cost", alt:"Loan cost calculator on a phone: KES 40,000 advertised with KES 4,000 deducted upfront; you receive KES 36,000 but repay KES 44,000, marked very high cost, 270.4% annualised"},
+      {src:"images/hustler-shield/scan.webp", cap:"Review app permissions", alt:"APK permission check on a phone: choose an APK file of up to 50 MB and analyse its declared permissions, with a note that it is not a malware scan"},
+      {src:"images/hustler-shield/check.webp", cap:"Check a lender", alt:"Lender check on a phone: search the CBK digital credit provider directory by lender or app name"},
+      {src:"images/hustler-shield/report.webp", cap:"Report an app", alt:"Report form on a phone: tell us about a loan app that treated you unfairly, with app name, optional package and lender names, checkboxes such as hidden fees, threats or harassment and misused personal data, and a send report button"}
+    ] },
+  { slug:"guardrail-ci", name:"GuardRail-CI", cat:"Security tooling", year:2026, stack:["Python","AST analysis","OSV API","GitHub Actions"],
+    brief:"Catches unauthenticated FastAPI routes, vulnerable dependencies and leaked secrets before they merge, by reading code without running it.",
+    did:["Wrote an AST engine that flags state-changing routes with no authentication dependency","Detected hardcoded GitHub tokens and AWS keys in string literals","Checked pinned dependencies against the OSV database and suggested the minimal safe upgrade","Posted one tidy, self-updating pull request comment with a severity table","Validated the custom AST rules with 125 automated unit tests"],
+    result:"Runs as a CLI and as a GitHub Action on pull requests, backed by 125 automated tests, with its own CI and an MIT licence.",
+    live:"", repo:GH+"/guardrail-CI" },
   { slug:"mamalink", name:"MamaLink", cat:"Health tech prototype", year:2026, stack:["TypeScript","Next.js","Firebase","USSD / SMS"],
     brief:"A hackathon prototype to help pregnant women in underserved areas of Kenya report symptoms by USSD or SMS, help Community Health Promoters prioritise follow-up, and reduce transport barriers for urgent referrals.",
     did:["Designed the demo path: USSD registration with consent, symptom reports, a risk-ranked worklist and transport requests","Built an interactive fictional-data dashboard for sign-in, worklist, mother detail, transport and offline screens","Wrote the project brief, research notes, design freeze and a manual USSD/SMS and privacy test matrix","Set safety and privacy rules: decision support only, consent, minimal health data and restricted access"],
     result:"Phase 2 design prototype complete, with a live interactive prototype. Live backend and integrations are planned for Phase 3.",
     live:"https://mamalink-xi.vercel.app", repo:GH+"/mamalink" },
-  { slug:"chapter-and-chat", name:"Chapter & Chat", cat:"Web app", year:2026, stack:["JavaScript","React","Vite","WebSocket API"],
+  { slug:"chapter-and-chat", name:"Chapter & Chat", cat:"Web app", year:2026, stack:["React","Vite","Tailwind CSS","FastAPI"],
     brief:"A book club platform for personal reading shelves, book discovery, reviews and shared reading groups.",
-    did:["Built a seeded demo that opens without an account, saving books, reviews and clubs in the browser","Added an optional API and WebSocket backend for live features, switchable by environment variable","Designed the reading dashboard, catalogue, discussion threads, live chat and profile settings","Deployed the front end on Vercel with API and WebSocket rewrites"],
+    did:["Built a React, Vite and Tailwind CSS front end with a FastAPI (Python) backend","Designed the Reading Desk: a personal shelf and private commonplace journal on one side, your clubs on the other","Built a catalogue to search by title, author or genre and add your own books with a reading status, rating and cover","Added clubs with discussion boards, meetups with one-tap RSVPs, shared reading progress to steer clear of spoilers, and book nominations with votes","Made a seeded demo that opens without an account, saving books, reviews and clubs in the browser"],
     result:"Live demo on Vercel that anyone can try without signing up.",
-    live:"https://chapter-and-chat.vercel.app", repo:GH+"/chapter-and-chat" },
-  { slug:"guardrail-ci", name:"GuardRail-CI", cat:"Security tooling", year:2026, stack:["Python","AST analysis","OSV API","GitHub Actions"],
-    brief:"Catches unauthenticated FastAPI routes, vulnerable dependencies and leaked secrets before they merge, by reading code without running it.",
-    did:["Wrote an AST engine that flags state-changing routes with no authentication dependency","Detected hardcoded GitHub tokens and AWS keys in string literals","Checked pinned dependencies against the OSV database and suggested the minimal safe upgrade","Posted one tidy, self-updating pull request comment with a severity table"],
-    result:"Runs as a GitHub Action on pull requests, with its own CI and an MIT licence.",
-    live:"", repo:GH+"/guardrail-CI" },
-  { slug:"smartshop", name:"SmartShop", cat:"Mobile app", year:2025, stack:["Flutter","Dart","Firebase","Provider"],
-    brief:"A Flutter business management app for small business owners: products, sales, expenses and an analytics dashboard.",
-    did:["Added email/password and Google Sign-In with Firebase Auth","Built offline-first storage with Cloud Firestore and automatic sync","Supported 10 currencies, including KES, UGX and TZS, with locale-aware formatting","Designed a Material dashboard with KPI cards, revenue vs expense charts and dark mode"],
-    result:"A working cross-platform app with real-time inventory tracking.",
-    live:"", repo:GH+"/ShopSmartApp" },
-  { slug:"book-club-system", name:"Book Club System", cat:"Full-stack web", year:2026, stack:["Java","Spring Boot","React","WebSocket"],
-    brief:"A web app for a book club: find books online, keep a personal bookshelf, chat and react with the club, schedule meetings and manage your profile.",
-    did:["Built a Spring Boot 3 backend with JPA, an H2 database and STOMP WebSocket chat","Added online book search through Google Books","Made bookshelf tabs, meetings with RSVPs, notifications and emoji reactions","Built profile settings with avatars, reading goals and light, dark or system themes"],
-    result:"A complete full-stack app that runs locally with a React front end and Java backend.",
-    live:"", repo:GH+"/bookclubmanagementsystem" }
+    live:"https://chapter-and-chat.vercel.app", repo:GH+"/chapter-and-chat",
+    cover:"images/chapter-and-chat/cover.webp", coverAlt:"Chapter & Chat title card: Books. Clubs. Conversations.",
+    video:"images/chapter-and-chat/demo.mp4", poster:"images/chapter-and-chat/poster.webp", videoLen:"1:48",
+    shotsWide:true,
+    shots:[
+      {src:"images/chapter-and-chat/desk.webp", cap:"Your Reading Desk", alt:"Reading Desk dashboard: a personal reading snapshot and shelf on the left, and the club hub on the right with the book of the month, reading progress and the next live meeting"},
+      {src:"images/chapter-and-chat/journal.webp", cap:"Shelf and journal", alt:"Commonplace journal: add a margin note or quote tied to a book and page"},
+      {src:"images/chapter-and-chat/catalog.webp", cap:"Discover books", alt:"Catalogue of book covers with search by title, author or genre and an Add New Book button"},
+      {src:"images/chapter-and-chat/discussions.webp", cap:"Club discussions", alt:"Midnight Mystery Society club page with discussion boards and a clue board thread of member comments"},
+      {src:"images/chapter-and-chat/progress.webp", cap:"Reading progress", alt:"Club members list showing each member's page and chapter, with a form to update your own progress"},
+      {src:"images/chapter-and-chat/meetups.webp", cap:"Meetups", alt:"Upcoming meetups list with an online reading-room session and Yes, Maybe and No RSVP buttons"},
+      {src:"images/chapter-and-chat/nominations.webp", cap:"Nominations", alt:"Next cycle nominations with vote counts and a form to nominate a book by title and author"}
+    ] },
+  { slug:"compass-cut", name:"Compass Cut", cat:"Student marketplace", year:2026, stack:["React","TypeScript","M-Pesa","Real-time chat"],
+    brief:"A peer-to-peer marketplace for Kenyan university students, working across multiple campuses.",
+    did:["Developed the marketplace with M-Pesa payments","Added in-app reservation chat between buyers and sellers","Designed buyer-seller terms workflows to build transaction trust and improve fulfilment"],
+    result:"Built in October 2026.",
+    live:"", repo:"" },
+  { slug:"blue-white-hostels", name:"Blue & White Hostels Portal", cat:"Residence & billing", year:2026, stack:["Full-stack web","M-Pesa API"],
+    brief:"A residence management and billing system for a hostel: rent, prepaid electricity, gate passes and payment reconciliation in one place.",
+    did:["Handled rent payments through M-Pesa and bank channels","Added separate prepaid electricity token top-ups","Delivered digital gate passes","Built an admin reconciliation dashboard that removes manual ledger errors"],
+    result:"Built in October 2026.",
+    live:"", repo:"" },
+  { slug:"hakika", name:"Hakika", cat:"Team project · Diaspora fintech", year:2026, stack:["Next.js","TypeScript","PayPal APIs","Amazon Nova"],
+    brief:"Hakika (Swahili for certainty) lets Kenyans abroad pay for building work back home only when the work is real. Quotes from the foreman, fundis and suppliers arrive on WhatsApp; Amazon Nova reads them into line items, code checks each price against verified references, the owner approves in PayPal, and the next payment waits for photo proof with a one-time code.",
+    did:["Co-built the platform in a two-engineer team","Led responsive QA","Optimised assets","Wrote the project documentation"],
+    result:"A live PayPal sandbox demo with fictional data. Safe by design: AI reads and explains while code decides, only the owner's PayPal approval moves money, PayPal pays the supplier or fundi directly, and Hakika never holds funds. Built with Next.js and TypeScript on Vercel, PayPal Orders, Webhooks and Agent Toolkit, Amazon Nova on Bedrock, Groq Whisper for Swahili voice notes, Twilio WhatsApp, Bryntum Gantt and Neon Postgres.",
+    live:"https://tryhakika.vercel.app/judge", repo:"",
+    cover:"images/hakika/cover.webp", coverAlt:"Hakika title card: pay for building work back home only when the work is real",
+    video:"images/hakika/demo.mp4", poster:"images/hakika/poster.webp", videoLen:"1:56",
+    shotsWide:true,
+    shots:[
+      {src:"images/hakika/overview.webp", cap:"Project overview", alt:"Project dashboard for a three-bedroom house in Nyeri: current milestone on hold, KES 55,000 spent of a KES 4,500,000 budget, an approval awaiting the owner and an alert"},
+      {src:"images/hakika/quote.webp", cap:"A quote arrives", alt:"A supplier's quotation for 50 bags of cement at KES 1,300, received over WhatsApp and read into line items by Amazon Nova"},
+      {src:"images/hakika/price.webp", cap:"Code checks the price", alt:"Checks on the quote: cement is 18% above the verified median, the supplier isn't verified, and a verified supplier sells the same order for KES 10,000 less"},
+      {src:"images/hakika/approve.webp", cap:"You approve in PayPal", alt:"Approval screen with the recommended verified supplier, totals in KES and USD, and an approve payment button; nothing moves until the owner approves in PayPal"},
+      {src:"images/hakika/proof.webp", cap:"Proof with a one-time code", alt:"WhatsApp proof photo of a cement delivery on site with a handwritten one-time code"},
+      {src:"images/hakika/recycled.webp", cap:"A recycled photo is caught", alt:"Proof review flagging a photo with no code, used before and taken 37 kilometres from the site"},
+      {src:"images/hakika/milestones.webp", cap:"Milestones and payment gates", alt:"Gantt timeline of construction milestones and the labour payment each one unlocks"},
+      {src:"images/hakika/trail.webp", cap:"A full money trail", alt:"Money trail table of every request, proof, verdict and payment, with a Download CSV button"},
+      {src:"images/hakika/ask.webp", cap:"Ask Hakika", alt:"Ask Hakika box on the project dashboard, which answers from the project's own records and can only read them"}
+    ] }
 ];
 
 const services = [
-  { name:"Web apps", desc:"Responsive React and Vite front ends, connected to real APIs and deployed live.", tags:["React","Vite","JavaScript","REST APIs","Responsive UI"], project:"chapter-and-chat" },
-  { name:"Mobile apps", desc:"Cross-platform Flutter apps with Firebase, offline support and clean Material design.", tags:["Flutter","Dart","Firebase","Offline-first"], project:"smartshop" },
+  { name:"Web apps", desc:"Responsive React, Next.js and TypeScript front ends on FastAPI or Node.js backends, connected to real APIs and deployed live.", tags:["React","Next.js","TypeScript","FastAPI","REST APIs"], project:"chapter-and-chat" },
+  { name:"Payments & M-Pesa", desc:"Payment flows for rent, top-ups and marketplace purchases through M-Pesa and bank channels, with reconciliation built in.", tags:["M-Pesa API","Payments","Reconciliation","Full-stack"], project:"blue-white-hostels" },
   { name:"AI & prompt engineering", desc:"Plain-language AI features that explain results clearly, built with careful prompts and guardrails.", tags:["Prompt engineering","Gemini API","Natural language","Research"], project:"hustler-shield" },
-  { name:"Security-minded tooling", desc:"Code checks that catch missing authentication, leaked secrets and vulnerable dependencies early.", tags:["Cybersecurity","Python","Static analysis","CI"], project:"guardrail-ci" },
+  { name:"Security-minded tooling", desc:"Code checks that catch missing authentication, leaked secrets and vulnerable dependencies early, plus secure API design with Kenya's Data Protection Act in mind.", tags:["AST static analysis","CI/CD scanning","Threat modelling","KDPA compliance"], project:"guardrail-ci" },
   { name:"Technical writing & research", desc:"Project briefs, research notes, test plans and documentation that make work easy to follow.", tags:["Technical writing","Research & analysis","Documentation"], project:"mamalink" }
 ];
 
 const stats = [
   { n:16, l:"Public repositories on GitHub" },
-  { n:5, l:"Certifications earned" },
+  { n:8, l:"Certifications and trainings" },
   { n:3, l:"Work and leadership roles" },
-  { n:2, l:"Hackathon builds" }
+  { n:5, l:"Hackathons and innovation challenges" }
 ];
 
 const certs = [
-  { t:"Python Essentials 1", by:"Cisco Networking Academy · Python Institute", y:2026 },
-  { t:"Social Media Marketing Certificate", by:"Brightermonday Kenya / Arifu", y:2025 },
-  { t:"Digital Awareness", by:"African Advanced Level Telecommunications Institute (AFRALTI)", y:2025 },
-  { t:"Cybersecurity and Emerging Technologies Awareness Training", by:"ICT Authority, Kenya", y:2024 },
-  { t:"Introduction to Cybersecurity", by:"Cisco Networking Academy", y:2024 }
+  { t:"Africa Data Protection Compliance: Kenya Edition", by:"Law Lab Africa", y:"Nov 2026" },
+  { t:"Python Essentials 1", by:"Cisco Networking Academy · Python Institute", y:"Feb 2026" },
+  { t:"LMS Administration Workshop", by:"AfChix", y:"2026" },
+  { t:"Social Media Marketing Certificate", by:"Brightermonday Kenya / Arifu", y:"2025" },
+  { t:"Digital Awareness", by:"African Advanced Level Telecommunications Institute (AFRALTI) & Cisco", y:"Jan 2025" },
+  { t:"Cybersecurity and Emerging Technologies Awareness Training", by:"ICT Authority, Kenya", y:"Nov 2024" },
+  { t:"Introduction to Cybersecurity", by:"Cisco Networking Academy", y:"Jun 2024" },
+  { t:"HBCU Tech Talk", by:"IBM SkillsBuild", y:"2024" }
 ];
 
 const career = [
-  { org:"USIU-Africa", years:"2026 – now", role:"Student Work-Study Assistant" },
-  { org:"USIU-Africa", years:"2026", role:"Student Leadership & Retreat Committee Organizer" },
-  { org:"USIU-Africa Math Club", years:"Two years", role:"Co-founder, Vice Chair, then Chair" },
-  { org:"USIU-Africa", years:"Class of 2027", role:"BSc Software Engineering" }
+  { org:"Dean's Office, USIU-Africa", years:"Jan 2026 – now", role:"Student Work-Study Assistant", d:"Liaise between faculty, advisors and students on academic advising, handle confidential records, and mapped faculty mentor offices across cohorts." },
+  { org:"Student Life, USIU-Africa", years:"Jul – Aug 2026", role:"Leadership Retreat Organizer", d:"Co-organised the 2026 'Leading with Intent' retreat: programme schedules, facilitation guides, evaluation forms and logistics." },
+  { org:"Mathematics Club, USIU-Africa", years:"2 consecutive years", role:"Co-founding Vice Chair, then Chair", d:"Set up governance, onboarding and programming, then ran campus-wide problem-solving workshops as Chair." },
+  { org:"USIU-Africa", years:"Expected Oct 2027", role:"BSc Software Engineering, third year", d:"Coursework includes data structures and algorithms, OOP, databases, network programming, software architecture and cybersecurity." }
+];
+
+const hackathons = [
+  { t:"PayPal AI Hackathon", role:"UI/UX & Frontend Lead", d:"Led interface architecture and rapid prototyping for an AI fintech prototype, delivered under strict competition deadlines.", when:"Oct 2026" },
+  { t:"GOMYCODE 'Come Build with AI' Hackathon", role:"Software Developer", d:"Designed, built and submitted an AI-integrated solution for real-world workflow automation.", when:"Sep 2026" },
+  { t:"GenHacks 2026", role:"Builder · Hustler Shield", d:"Built Hustler Shield for the AI, Agentic Systems, Cybersecurity and Dev Tools track.", when:"2026", href:"#project-hustler-shield", link:"Case study" },
+  { t:"USIU-Africa Innovation Challenge", role:"Participant · Innovation & Incubation Center", d:"Refined a student tech venture through mentor feedback rounds and product validation workshops.", when:"Mar – Apr 2026" },
+  { t:"Applied AI & SDGs 72-Hour Hackathon, USIU-Africa", role:"SheetsFlow AI · Python, FastAPI, Gemini API", d:"Built FastAPI endpoints with a five-member team to turn unstructured documents into structured spreadsheets for business and finance users.", when:"Mar 2026", href:GH+"/sheetsflow-ai", link:"Code ↗", ext:true }
 ];
 
 const faqs = [
-  { q:"What kind of opportunities are you open to?", a:"Internships and co-ops, full-time roles, contract or freelance work, and project collaborations. I especially enjoy work where I learn by building." },
+  { q:"What kind of opportunities are you open to?", a:"I'm looking for a software engineering internship or graduate role, and I'm open to project collaborations. I especially enjoy work where I learn by building." },
   { q:"Where are you based? Do you work remotely?", a:"I'm in Nairobi, Kenya (EAT, UTC+3) and happy to collaborate remotely." },
-  { q:"What do you build with?", a:"JavaScript and React with Vite, Python with FastAPI, Java with Spring Boot, TypeScript with Next.js, and Flutter with Dart, plus Git, Linux, Docker and REST APIs." },
-  { q:"Are you still studying?", a:"Yes. I'm studying for a BSc in Software Engineering at USIU-Africa, with graduation expected in 2027." },
+  { q:"What do you build with?", a:"Mostly Python with FastAPI, TypeScript and React or Next.js, and Flutter with Dart and Riverpod. I also use Java with Spring Boot, Node.js, PostgreSQL, SQLite, Supabase and Firebase, the Gemini and M-Pesa APIs, and Git with GitHub Actions, Pytest and Linux (WSL)." },
+  { q:"Are you still studying?", a:"Yes. I'm in the third year of a BSc in Software Engineering at USIU-Africa, graduating in October 2027." },
   { q:"Can I see your code?", a:"Yes. My public repositories are on GitHub at github.com/jlaura19, and several projects have live demos linked on their project pages." }
 ];
 
@@ -536,6 +644,8 @@ const I = {
   pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
   clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
   branch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 4-6 3-11 6.5"/></svg>',
+  case:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M9 7V4.5h6V7M3 12.5h18"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>',
   spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/></svg>'
 };
 const words = t => t.split(" ").map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(" ");
@@ -543,10 +653,11 @@ const btn = (label, attrs) => `<${attrs.href?"a":"button"} class="btn${attrs.cls
 const ext = (label, href) => `<a class="btn" href="${href}" target="_blank" rel="noopener"><span class="t">${label}</span><span class="ar">${I.arrow}</span></a>`;
 const head = (tag, title, lead) => `<div class="shead"><span class="tag">${tag}</span><div><h2 class="split" data-io>${words(title)}</h2>${lead?`<p class="lead">${lead}</p>`:""}</div></div>`;
 const ph = (label, i, note="Image placeholder") => `<div class="ph c${i%6}" role="img" aria-label="${label} (${note.toLowerCase()})"><small>${note}</small><b>${label}</b></div>`;
-const photo = (alt, pos) => `<div class="ph photo"><img src="${PORTRAIT}" alt="${alt}" style="object-position:${pos||"50% 12%"}"></div>`;
+const photo = (alt, pos, src=PORTRAIT) => `<div class="ph photo"><img src="${src}" alt="${alt}" loading="lazy" decoding="async" style="object-position:${pos||"50% 12%"}"></div>`;
 const frame = (inner, left, right, href, cls="") => `<${href?`a href="${href}"`:"figure"} class="frame zoom ${cls}" data-io><div class="box">${inner}</div><span class="cap"><span>${left}</span><span>/${right}</span></span></${href?"a":"figure"}>`;
+const pPic = (p, i) => p.cover ? `<div class="ph photo shot"><img src="${p.cover}" alt="${p.coverAlt}" loading="lazy" decoding="async"></div>` : ph(p.name, i);
 const pIndex = s => projects.findIndex(p=>p.slug===s);
-const pFrame = (p, cls="") => frame(ph(p.name, pIndex(p.slug)), p.name, p.cat.toLowerCase(), "#project-"+p.slug, cls);
+const pFrame = (p, cls="") => frame(pPic(p, pIndex(p.slug)), p.name, p.cat.toLowerCase(), "#project-"+p.slug, cls);
 const pad = n => String(n).padStart(2,"0");
 const talkCard = () => `<a class="talk" href="#contact"><small>Have a project or role in mind?</small><strong>Let's Talk <i>${I.arrow}</i></strong></a>`;
 const pageHead = title => `<header class="phead wrap"><p class="who">Juliet · Software engineer</p><div class="row"><h1 class="mega split" data-io>${words(title)}</h1><p class="copy">©${YEAR} (Scroll to explore)</p></div></header>`;
@@ -554,11 +665,11 @@ const statsBlock = (cls="") => `<div class="stats ${cls}">${stats.map(s=>`<div c
 const accordion = (id) => `<div class="acc" data-acc>${faqs.map((f,i)=>`<div class="acc-i${i===0?" open":""}"><h3 style="font-size:inherit;letter-spacing:inherit"><button class="acc-b" aria-expanded="${i===0}" aria-controls="${id}-${i}" id="${id}-b${i}">${f.q}<i aria-hidden="true">+</i></button></h3><div class="acc-p" id="${id}-${i}" role="region" aria-labelledby="${id}-b${i}"><div><p>${f.a}</p></div></div></div>`).join("")}</div>`;
 const why = () => `<div class="bento">
   <div class="big" data-io><b><span data-count="16">00</span></b><p>public repositories, from coursework to hackathon builds</p></div>
-  <div class="img" data-io><img src="${PORTRAIT}" alt="Illustrated portrait of Juliet smiling with arms crossed, wearing a yellow T-shirt"></div>
+  <div class="img" data-io><img src="${PHOTO}" alt="${PHOTO_ALT}" loading="lazy" decoding="async" style="object-position:50% 22%"></div>
   <div class="k" data-io><h3>Builds for Kenya</h3><p>Kiswahili explanations, USSD and SMS flows, and KES currency support are part of the design, not an afterthought.</p></div>
   <div class="o" data-io><h3>Ships live demos</h3><p>Hustler Shield, MamaLink and Chapter &amp; Chat are all live for anyone to try.</p></div>
-  <div class="wide" data-io><h3>Security-aware by default</h3><p>Cisco and ICT Authority cybersecurity training, and a CI tool that blocks unauthenticated routes and leaked secrets before they merge.</p></div>
-  <div class="big" data-io><b><span data-count="5">00</span></b><p>certifications in Python, cybersecurity and digital skills</p></div>
+  <div class="wide" data-io><h3>Security-aware by default</h3><p>Kenya data protection compliance and Cisco and ICT Authority cybersecurity training, plus a CI tool with 125 tests that blocks unauthenticated routes and leaked secrets before they merge.</p></div>
+  <div class="big" data-io><b><span data-count="8">00</span></b><p>certifications and trainings in data protection, cybersecurity, Python and digital skills</p></div>
 </div>`;
 
 const mailForm = (id, cls, fields, subject) => `<form class="${cls}" data-mail data-subject="${subject}" novalidate>
@@ -582,7 +693,7 @@ const footer = () => `<footer class="foot">
   <div class="wrap fgrid">
     <div><p class="fp">Software engineering student building secure, useful web and mobile products, with a soft spot for AI.</p><p class="muted" style="margin-top:14px">Nairobi, Kenya · EAT (UTC+3)</p></div>
     <div><h4>Pages</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li></ul></div>
-    <div><h4>Elsewhere</h4><ul><li><a href="${GH}" target="_blank" rel="noopener">GitHub ↗</a></li><li><a href="https://hustler-shield.vercel.app" target="_blank" rel="noopener">Hustler Shield ↗</a></li><li><a href="https://chapter-and-chat.vercel.app" target="_blank" rel="noopener">Chapter &amp; Chat ↗</a></li></ul></div>
+    <div><h4>Elsewhere</h4><ul><li><a href="mailto:${EMAIL}">Email</a></li><li><a href="${GH}" target="_blank" rel="noopener">GitHub ↗</a></li><li><a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://hustler-shield.vercel.app" target="_blank" rel="noopener">Hustler Shield ↗</a></li><li><a href="https://chapter-and-chat.vercel.app" target="_blank" rel="noopener">Chapter &amp; Chat ↗</a></li></ul></div>
   </div>
   <div class="wrap"><div class="fitbox"><p class="giant" data-fit="600" aria-hidden="true">Juliet</p></div></div>
   <div class="bar"><div class="wrap"><span>©${YEAR} Juliet. Designed and built in Nairobi.</span><button type="button" data-top>Back to top ↑</button></div></div>
@@ -595,7 +706,7 @@ pages.home = () => `
 <section class="hero" aria-label="Introduction">
   <div class="bgname" aria-hidden="true"><div class="wrap"><div class="fitbox"><p data-fit="2000">Juliet</p></div></div></div>
   <div class="wrap hero-in">
-    <p class="pitch"><strong>Software engineering student · Nairobi</strong>I build secure, useful web and mobile products, and explore how AI can explain things in plain language.</p>
+    <p class="pitch"><strong>Software engineer · Backend, full-stack &amp; security-minded · Nairobi</strong>I build secure, useful web and mobile products, and explore how AI can explain things in plain language.</p>
     <div class="stage">
       <canvas class="portrait" id="turn" width="504" height="736" role="img" aria-label="Illustrated portrait of Juliet in a yellow T-shirt, arms crossed, turning her head to follow your cursor"></canvas>
       <h1 class="hname">Juliet</h1>
@@ -612,11 +723,11 @@ pages.home = () => `
     <div>
       <span class="tag">Impact</span>
       <p class="statement split" data-io id="imp" style="margin-top:22px">${words("I build software that helps people make safer, smarter decisions.")}</p>
-      <p class="lead" style="margin-top:26px">I'm Juliet, a software engineering student at USIU-Africa. I enjoy taking an idea from a rough sketch to a working product: shaping the interface, connecting it to useful data and polishing the details that make it feel easy.</p>
+      <p class="lead" style="margin-top:26px">I'm Juliet, a third-year software engineering student at USIU-Africa, graduating in October 2027. I build full-stack, mobile and security tools, mostly with Python and FastAPI, React and TypeScript, and Flutter. I enjoy taking an idea from a rough sketch to a working product: shaping the interface, connecting it to useful data and polishing the details that make it feel easy.</p>
     </div>
     <div class="two">
-      ${frame(photo("Illustrated portrait of Juliet"), "Juliet", "portrait")}
-      ${frame(ph("At work", 2, "Photo placeholder"), "In the lab", "photo placeholder")}
+      ${frame(photo(PHOTO_ALT, "50% 18%", PHOTO), "Juliet", "portrait")}
+      ${frame(photo(WORK_ALT, "40% 50%", WORK), "At work", "with peers")}
     </div>
   </div>
   ${statsBlock()}
@@ -634,6 +745,12 @@ pages.home = () => `
   <div class="center"><button class="btn" type="button" id="more" aria-expanded="false" aria-controls="pgrid"><span class="t">All projects</span><span class="ar">${I.arrow}</span></button></div>
 </section>
 
+<section class="wrap" aria-labelledby="now-h" id="building">
+  <div class="shead"><span class="tag">Now</span><div><h2 id="now-h" class="split" data-io>${words("Currently building")}</h2><p class="lead">The repositories I've pushed to most recently, loaded live from my GitHub.</p></div></div>
+  <div class="live" id="live" aria-live="polite"><p class="muted">Loading recent activity from GitHub…</p></div>
+  <div class="center">${ext("See everything on GitHub", GH)}</div>
+</section>
+
 <section class="wrap" aria-label="Process">
   ${head("Process","How I work")}
   <div class="process">${process.map((s,i)=>`<div class="pcard" data-io><span class="ic">${I[s.ic]}</span><small>${String(i+1).padStart(3,"0")}</small><h3>${s.t}</h3><p>${s.d}</p></div>`).join("")}</div>
@@ -642,17 +759,14 @@ pages.home = () => `
 <section class="wrap" aria-label="Why me">
   ${head("Why me","Why work with me")}
   ${why()}
-</section>
-
-<section class="wrap widepic" aria-label="Photo of me working" style="padding-top:0">
-  ${frame(ph("A photo of me at work goes here", 0, "Photo placeholder"), "Juliet at work", "photo placeholder")}
 </section>`;
 
 pages.about = () => `
 ${pageHead("About me")}
 <div class="marquee" aria-label="Photos and project covers"><div class="track">${[0,1].map(r=>[
-  frame(photo("Illustrated portrait of Juliet"),"Juliet","portrait"),
-  ...projects.map((p,i)=>frame(ph(p.name,i),p.name,p.cat.toLowerCase()))
+  frame(photo(PHOTO_ALT,"50% 15%",PHOTO),"Juliet","portrait"),
+  frame(photo("Illustrated portrait of Juliet"),"Juliet","illustration"),
+  ...projects.map((p,i)=>frame(pPic(p,i),p.name,p.cat.toLowerCase()))
 ].join("")).join("")}</div></div>
 
 <section class="wrap" aria-labelledby="belief">
@@ -661,6 +775,7 @@ ${pageHead("About me")}
     <div style="display:grid;gap:18px">
       <p class="lead">My path into technology is driven by one question: how can we make software more helpful, reliable and accessible? I'm building experience across software development, cloud concepts and cybersecurity, while staying grounded in collaboration and continuous learning.</p>
       <p class="lead">I'm especially interested in artificial intelligence, prompt engineering and content design, and I combine technical work with research, writing and creative problem-solving.</p>
+      <p class="lead">I have hands-on knowledge of secure API design and Kenya's Data Protection Act. Outside class I build at hackathons, work in the Dean's Office and have led the Mathematics Club, so I'm used to working in teams and delivering under deadline.</p>
     </div>
   </div>
   ${statsBlock("outline")}
@@ -675,7 +790,12 @@ ${pageHead("About me")}
 
 <section class="wrap" aria-label="Career journey">
   ${head("Career journey","Learning by contributing","Roles in university operations and student leadership have shaped how I collaborate, organise and turn plans into action.")}
-  <div class="career">${career.map((c,i)=>`<div>${frame(ph(c.org,i+1,"Photo placeholder"), c.org, c.years)}<p class="role">${c.role}</p></div>`).join("")}</div>
+  <div class="career">${career.map((c,i)=>`<div>${frame(ph(c.org,i+1,"Photo placeholder"), c.org, c.years)}<p class="role">${c.role}</p><p class="rdesc">${c.d}</p></div>`).join("")}</div>
+</section>
+
+<section class="wrap" aria-label="Hackathons and innovation">
+  ${head("Hackathons","Building under pressure","Short, intense builds with teams, from AI fintech prototypes to document automation.")}
+  <div>${hackathons.map(h=>`<div class="hrow" data-io><span class="num">${h.when}</span><div><h3>${h.t}</h3><p class="hrole">${h.role}</p><p>${h.d}</p></div>${h.href?`<a class="hlink" href="${h.href}"${h.ext?' target="_blank" rel="noopener"':""}>${h.link}</a>`:"<span></span>"}</div>`).join("")}</div>
 </section>
 
 <section class="wrap" aria-label="Why me">
@@ -684,7 +804,7 @@ ${pageHead("About me")}
 </section>
 
 <section class="wrap widepic" style="padding-top:0" aria-label="Photo of me working">
-  ${frame(ph("A photo of me at work goes here", 3, "Photo placeholder"), "Juliet at work", "photo placeholder")}
+  ${frame(photo(WORK_ALT, "50% 42%", WORK), "Juliet at work", "building with peers")}
 </section>
 
 <section class="wrap" aria-label="Frequently asked questions">
@@ -698,7 +818,7 @@ ${pageHead("Services")}
   <div class="stack">${services.map((s,i)=>{const p=projects[pIndex(s.project)];return `<article class="scard" style="--i:${i}">
     <div><span class="num">${String(i+1).padStart(3,"0")}</span><h2 style="margin-top:14px">${s.name}</h2><p>${s.desc} Example: ${p.name}.</p>
     <div class="chips" style="margin-bottom:26px">${s.tags.map(t=>`<span>${t}</span>`).join("")}</div>${btn("View project",{href:"#project-"+p.slug})}</div>
-    ${frame(ph(p.name,i), p.name, p.cat.toLowerCase())}
+    ${frame(pPic(p,i), p.name, p.cat.toLowerCase())}
   </article>`}).join("")}</div>
 </section>`;
 
@@ -709,14 +829,15 @@ ${pageHead("Contact me")}
     <div style="display:grid;gap:22px;align-content:start">
       <span class="tag">Contact</span>
       <h2 id="git" class="split" data-io>${words("Get in touch")}</h2>
-      <p class="lead">I'm open to internships, collaborative projects and opportunities to learn by building. Ask for a call and I'll reply to arrange a time.</p>
+      <p class="lead">I'm looking for a software engineering internship or graduate role, and I'm open to collaborative projects. Ask for a call and I'll reply to arrange a time.</p>
       <div>${btn("Book a call",{extra:'data-call'})}</div>
     </div>
     <div class="tiles">
       <div class="tile" data-io>${I.pin}<div><b>Location</b><span>Nairobi, Kenya</span></div></div>
       <div class="tile" data-io>${I.clock}<div><b>Local time</b><span><span class="clock">--:--</span> EAT</span></div></div>
       <div class="tile" data-io>${I.branch}<div><b>GitHub</b><span><a href="${GH}" target="_blank" rel="noopener">jlaura19</a></span></div></div>
-      <div class="tile" data-io>${I.spark}<div><b>Open to</b><span>Internships &amp; collaborations</span></div></div>
+      <div class="tile" data-io>${I.case}<div><b>LinkedIn</b><span><a href="${LINKEDIN}" target="_blank" rel="noopener">juliet-lauranne</a></span></div></div>
+      <div class="tile" data-io>${I.mail}<div><b>Email</b><span><a href="mailto:${EMAIL}">${EMAIL}</a></span></div></div>
     </div>
   </div>
 </section>
@@ -746,11 +867,13 @@ const projectPage = p => {
   <div class="fitbox"><h1 class="mega" data-fit="140">${p.name}</h1></div>
   <div class="pd-meta">
     <div><b>Category</b>${p.cat}</div><div><b>Year</b>${p.year}</div>
-    <div><b>Built with</b>${p.stack.join(", ")}</div><div><b>Status</b>${p.live?"Live":"Code on GitHub"}</div>
+    <div><b>Built with</b>${p.stack.join(", ")}</div><div><b>Status</b>${p.live?"Live":p.repo?"Code on GitHub":"Code not on public GitHub"}</div>
   </div>
-  <div class="links-row">${p.live?ext("Open live app",p.live):""}${ext("View code on GitHub",p.repo)}</div>
+  <div class="links-row">${p.live?ext("Open live app",p.live):""}${p.repo?ext("View code on GitHub",p.repo):""}</div>
 </header>
-<div class="wrap pd-hero">${frame(ph(p.name,i), p.name, p.cat.toLowerCase())}</div>
+<div class="wrap pd-hero">${p.video
+  ? `<figure class="frame" data-io><div class="box vid"><video controls playsinline preload="none" poster="${p.poster||p.cover}" src="${p.video}" aria-label="${p.name} demo video, ${p.videoLen}, with on-screen captions"></video></div><span class="cap"><span>${p.name} demo</span><span>/video · ${p.videoLen}</span></span></figure>`
+  : frame(pPic(p,i), p.name, p.cat.toLowerCase())}</div>
 <section class="wrap" aria-label="Project details">
   <div class="pd-body">
     <div data-io class="rise"><h3>The brief</h3><p>${p.brief}</p></div>
@@ -760,7 +883,9 @@ const projectPage = p => {
 </section>
 <section class="wrap" style="padding-top:0" aria-label="Gallery">
   ${head("Gallery","Screens")}
-  <div class="gallery">${[1,2,3].map(n=>frame(ph("Screenshot "+n,(i+n)%6,"Screenshot placeholder"), p.name, "screen "+n)).join("")}</div>
+  ${p.shots
+    ? `<div class="gallery ${p.shotsWide?"wides":"shots"}">${p.shots.map((s,n)=>frame(`<div class="ph photo"><img src="${s.src}" alt="${s.alt}" loading="lazy" decoding="async"></div>`, s.cap, "screen "+(n+1))).join("")}</div>`
+    : `<div class="gallery">${[1,2,3].map(n=>frame(ph("Screenshot "+n,(i+n)%6,"Screenshot placeholder"), p.name, "screen "+n)).join("")}</div>`}
 </section>
 <a class="next" href="#project-${next.slug}"><div class="wrap"><small>Next project →</small><div class="fitbox" style="margin-top:14px"><p class="mega" data-fit="120">${next.name}</p></div></div></a>`;
 };
@@ -818,6 +943,24 @@ function navState() {
 addEventListener("scroll", navState, {passive:true});
 addEventListener("hashchange", go);
 
+/* ---------- dark mode ---------- */
+const themeBtn = document.getElementById("theme");
+const isDark = () => document.documentElement.dataset.theme === "dark";
+const syncTheme = () => themeBtn.setAttribute("aria-pressed", isDark());
+syncTheme();
+themeBtn.addEventListener("click", () => {
+  const dark = !isDark();
+  if (dark) document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme;
+  try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+  syncTheme();
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", e => {
+  let saved = null; try { saved = localStorage.getItem("theme"); } catch (_) {}
+  if (saved) return;
+  if (e.matches) document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme;
+  syncTheme();
+});
+
 /* ---------- behaviours ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
@@ -851,6 +994,38 @@ function init() {
   tick();
   activeCard();
   setupTurn();
+  loadLive();
+}
+
+/* currently building: most recently pushed public repos, fetched in the visitor's browser */
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ago = d => { const s = (Date.now() - new Date(d)) / 1000;
+  for (const [n,u] of [[31536000,"year"],[2592000,"month"],[604800,"week"],[86400,"day"],[3600,"hour"],[60,"minute"]]) if (s >= n) { const k = Math.floor(s/n); return `${k} ${u}${k>1?"s":""} ago`; }
+  return "just now"; };
+let liveData = null;
+async function loadLive() {
+  const box = document.getElementById("live");
+  if (!box) return;
+  try {
+    if (!liveData) {
+      const r = await fetch(`https://api.github.com/users/${GH_USER}/repos?sort=pushed&per_page=20`, {headers:{Accept:"application/vnd.github+json"}});
+      if (!r.ok) throw new Error(r.status);
+      const skip = [GH_USER, "juliet-lauranne"].map(n => n.toLowerCase()); /* profile README repo and this site */
+      liveData = (await r.json()).filter(x => !x.fork && !x.archived && !skip.includes(x.name.toLowerCase())).slice(0, 4);
+    }
+    if (!liveData.length) throw new Error("empty");
+    box.innerHTML = liveData.map((x,i) => {
+      const p = projects.find(q => q.repo && q.repo.toLowerCase() === x.html_url.toLowerCase());
+      return `<article class="lcard" data-io>
+        <p class="lhead"><span class="dot${i===0?" hot":""}" aria-hidden="true"></span>Pushed ${ago(x.pushed_at)}</p>
+        <h3>${esc(x.name.replace(/[-_]/g," "))}</h3>
+        <p class="ldesc">${x.description ? esc(x.description) : "No description yet."}</p>
+        <p class="lfoot">${x.language ? `<span>${esc(x.language)}</span>` : ""}<a href="${esc(x.html_url)}" target="_blank" rel="noopener">Repository ↗</a>${p ? `<a href="#project-${p.slug}">Case study</a>` : ""}</p>
+      </article>`; }).join("");
+    box.querySelectorAll("[data-io]").forEach(el => { el.classList.add("rise"); io.observe(el); });
+  } catch (e) {
+    box.innerHTML = `<p class="muted">GitHub activity couldn't be loaded right now. <a href="${GH}" target="_blank" rel="noopener">See my repositories on GitHub ↗</a></p>`;
+  }
 }
 
 /* services: only the card currently on top of the stack gets the orange title */
@@ -947,9 +1122,9 @@ document.addEventListener("submit", e => {
   const lines = [...new FormData(form)].map(([k,v]) => `${k}: ${v}`);
   const body = lines.join("\n");
   const a = document.createElement("a");
-  a.href = `mailto:?subject=${encodeURIComponent(form.dataset.subject)}&body=${encodeURIComponent(body)}`;
+  a.href = `mailto:${EMAIL}?subject=${encodeURIComponent(form.dataset.subject)}&body=${encodeURIComponent(body)}`;
   a.click();
-  status.innerHTML = '<p class="ok">Your email app should now open a draft with these details filled in. Nothing is sent until you press send there. If no draft opened, copy the message below into an email.</p><label>Your message<textarea readonly></textarea></label><button type="button" class="minibtn" data-copy>Copy message</button>';
+  status.innerHTML = `<p class="ok">Your email app should now open a draft with these details filled in. Nothing is sent until you press send there. If no draft opened, copy the message below and email it to <a href="mailto:${EMAIL}">${EMAIL}</a>.</p><label>Your message<textarea readonly></textarea></label><button type="button" class="minibtn" data-copy>Copy message</button>`;
   status.querySelector("textarea").value = `Subject: ${form.dataset.subject}\n\n${body}`;
   form.querySelectorAll("input,textarea:not([readonly])").forEach(f => f.value = "");
 });
