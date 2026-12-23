@@ -1,4 +1,6 @@
 import { useState } from "react";
+import Reveal from "./fx/Reveal.jsx";
+import SectionHeading from "./fx/SectionHeading.jsx";
 
 export default function ContactSection() {
   const [status, setStatus] = useState("");
@@ -17,17 +19,13 @@ export default function ContactSection() {
 
   return (
     <section className="section-shell section-spacing pb-24" id="contact">
-      <div className="section-heading">
-        <p className="eyebrow">06 / CONTACT</p>
-        <h2>Have a good idea? Let&apos;s talk.</h2>
-        <p>
-          Share a little about what you&apos;re working on. This form prepares a
-          message in your email app; it does not send anything without your
-          confirmation.
-        </p>
-      </div>
+      <SectionHeading eyebrow="05 / CONTACT" title="Have a good idea? Let's talk.">
+        Share a little about what you&apos;re working on. This form prepares a
+        message in your email app; it does not send anything without your
+        confirmation.
+      </SectionHeading>
       <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-        <aside className="glass-panel rounded-2xl p-6 sm:p-8">
+        <Reveal as="aside" className="glow-card glass-panel rounded-2xl p-6 sm:p-8">
           <p className="eyebrow">OPEN CHANNELS</p>
           <h3 className="mt-3 text-2xl font-bold text-slate-100">
             Collaboration starts with a hello.
@@ -44,8 +42,8 @@ export default function ContactSection() {
           >
             github.com/jlaura19 <span aria-hidden="true">↗</span>
           </a>
-        </aside>
-        <form className="glass-panel grid gap-4 rounded-2xl p-6 sm:p-8" onSubmit={handleSubmit}>
+        </Reveal>
+        <Reveal as="form" className="glass-panel grid gap-4 rounded-2xl p-6 sm:p-8" delay={150} onSubmit={handleSubmit}>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="form-label">
               Your name
@@ -79,7 +77,7 @@ export default function ContactSection() {
               Prepare email <span aria-hidden="true">↗</span>
             </button>
           </div>
-        </form>
+        </Reveal>
       </div>
     </section>
   );

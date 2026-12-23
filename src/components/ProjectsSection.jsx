@@ -1,6 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
+import { GITHUB_USERNAME } from "../data/profile.js";
+import { useGithubRepos } from "../hooks/useGithubRepos.js";
+import Reveal from "./fx/Reveal.jsx";
+import SectionHeading from "./fx/SectionHeading.jsx";
 
-const GITHUB_USERNAME = "jlaura19";
+const LANGUAGE_COLORS = {
+  JavaScript: "#f1e05a",
+  TypeScript: "#3178c6",
+  Python: "#3572a5",
+  Java: "#b07219",
+  HTML: "#e34c26",
+  CSS: "#663399",
+  Dart: "#00b4ab",
+  Kotlin: "#a97bff",
+  "Jupyter Notebook": "#da5b0b",
+};
 
 function formatDate(date) {
   return new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(
@@ -8,48 +22,31 @@ function formatDate(date) {
   );
 }
 
+/* Tilts a card toward the pointer and moves its spotlight with it. */
+function tilt(event) {
+  if (event.pointerType !== "mouse") return;
+  const card = event.currentTarget;
+  const rect = card.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width;
+  const y = (event.clientY - rect.top) / rect.height;
+  card.style.setProperty("--mx", `${x * 100}%`);
+  card.style.setProperty("--my", `${y * 100}%`);
+  card.style.setProperty("--ry", `${(x - 0.5) * 10}deg`);
+  card.style.setProperty("--rx", `${(0.5 - y) * 8}deg`);
+}
+
+function untilt(event) {
+  const card = event.currentTarget;
+  card.style.setProperty("--ry", "0deg");
+  card.style.setProperty("--rx", "0deg");
+}
+
 export default function ProjectsSection() {
-  const [repositories, setRepositories] = useState([]);
-  const [status, setStatus] = useState("loading");
-  const [error, setError] = useState("");
+  const { repos: repositories, status, error, reload } = useGithubRepos();
   const [query, setQuery] = useState("");
   const [language, setLanguage] = useState("All");
   const [sort, setSort] = useState("updated");
   const [selectedRepository, setSelectedRepository] = useState(null);
-
-  async function loadRepositories(signal) {
-    setStatus("loading");
-    setError("");
-    try {
-      const response = await fetch(
-        `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`,
-        { headers: { Accept: "application/vnd.github+json" }, signal },
-      );
-      if (!response.ok) {
-        throw new Error(
-          response.status === 403 || response.status === 429
-            ? "GitHub is temporarily limiting requests. Please try again shortly."
-            : `GitHub could not load the repository list (HTTP ${response.status}).`,
-        );
-      }
-      const data = await response.json();
-      if (!Array.isArray(data)) {
-        throw new Error("GitHub returned an unexpected repository response.");
-      }
-      setRepositories(data.filter((repo) => !repo.archived));
-      setStatus("ready");
-    } catch (loadError) {
-      if (loadError.name === "AbortError") return;
-      setError(loadError.message || "An unexpected error prevented GitHub from loading.");
-      setStatus("error");
-    }
-  }
-
-  useEffect(() => {
-    const controller = new AbortController();
-    loadRepositories(controller.signal);
-    return () => controller.abort();
-  }, []);
 
   const languages = useMemo(
     () => ["All", ...new Set(repositories.map((repo) => repo.language).filter(Boolean).sort())],
@@ -75,15 +72,11 @@ export default function ProjectsSection() {
 
   return (
     <section className="section-shell section-spacing" id="projects">
-      <div className="section-heading">
-        <p className="eyebrow">04 / PROJECTS</p>
-        <h2>Built, shipped, and still evolving.</h2>
-        <p>
-          A live window into my public GitHub work. Search by project or
-          technology, filter by language, or open a repository for details.
-        </p>
-      </div>
-      <div className="glass-panel mb-6 grid gap-4 rounded-2xl p-4 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-center">
+      <SectionHeading eyebrow="03 / PROJECTS" title="Built, shipped, and still evolving.">
+        A live window into my public GitHub work. Search by project or
+        technology, filter by language, or open a repository for details.
+      </SectionHeading>
+      <Reveal className="glass-panel mb-6 grid gap-4 rounded-2xl p-4 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-center">
         <label className="relative block">
           <span className="sr-only">Search repositories</span>
           <span
@@ -93,7 +86,7 @@ export default function ProjectsSection() {
             search
           </span>
           <input
-            className="field pl-10"
+            className="field field-with-icon"
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search repositories, topics, or languages..."
             type="search"
@@ -123,7 +116,7 @@ export default function ProjectsSection() {
             <option value="stars">Most stars</option>
           </select>
         </label>
-      </div>
+      </Reveal>
       {status === "loading" && (
         <div aria-live="polite" className="glass-panel rounded-2xl p-8 text-center text-muted">
           <span className="loading-spinner" />
@@ -136,7 +129,7 @@ export default function ProjectsSection() {
           <p className="mt-2 text-sm text-muted">{error}</p>
           <button
             className="button button-secondary mt-5"
-            onClick={() => loadRepositories(undefined)}
+            onClick={reload}
             type="button"
           >
             Try again
@@ -150,10 +143,12 @@ export default function ProjectsSection() {
       )}
       {status === "ready" && visibleRepositories.length > 0 && (
         <div aria-live="polite" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {visibleRepositories.map((repo) => (
+          {visibleRepositories.map((repo, index) => (
+            <Reveal delay={(index % 3) * 90} key={repo.id}>
             <article
-              className="project-card glass-panel"
-              key={repo.id}
+              className="project-card glass-panel h-full"
+              onPointerLeave={untilt}
+              onPointerMove={tilt}
             >
               <button
                 aria-label={`View details for ${repo.name}`}
@@ -172,7 +167,7 @@ export default function ProjectsSection() {
                     <span className="text-amber-300">★</span> {repo.stargazers_count}
                   </span>
                 </div>
-                <h3 className="mt-5 text-lg font-semibold text-slate-100 transition group-hover:text-cyan">
+                <h3 className="mt-5 text-lg font-semibold text-slate-100 transition">
                   {repo.name}
                 </h3>
                 <p className="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-muted">
@@ -180,13 +175,17 @@ export default function ProjectsSection() {
                 </p>
                 <div className="mt-5 flex w-full items-center justify-between border-t border-line/70 pt-4 text-xs">
                   <span className="flex items-center gap-2 text-muted">
-                    <span className="language-dot" />
+                    <span
+                      className="language-dot"
+                      style={{ background: LANGUAGE_COLORS[repo.language] }}
+                    />
                     {repo.language || "Other"}
                   </span>
                   <span className="font-mono text-cyan">Inspect project ↗</span>
                 </div>
               </button>
             </article>
+            </Reveal>
           ))}
         </div>
       )}
