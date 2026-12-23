@@ -1,16 +1,15 @@
+import Reveal from "./fx/Reveal.jsx";
+import SectionHeading from "./fx/SectionHeading.jsx";
+
 export default function AboutSection() {
   return (
     <section className="section-shell section-spacing" id="about">
-      <div className="section-heading">
-        <p className="eyebrow">01 / ABOUT</p>
-        <h2>Curious by nature. Practical by design.</h2>
-        <p>
-          My path into technology is driven by a simple question: how can we
-          make software more helpful, reliable, and accessible?
-        </p>
-      </div>
+      <SectionHeading eyebrow="01 / ABOUT" title="Curious by nature. Practical by design.">
+        My path into technology is driven by a simple question: how can we
+        make software more helpful, reliable, and accessible?
+      </SectionHeading>
       <div className="grid gap-6 lg:grid-cols-2">
-        <article className="glass-panel rounded-2xl p-6 sm:p-8">
+        <Reveal as="article" className="glow-card glass-panel rounded-2xl p-6 sm:p-8" delay={0}>
           <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-cyan/20 bg-cyan/10 text-2xl text-cyan">
             <span aria-hidden="true" className="material-symbols-outlined">
               neurology
@@ -35,8 +34,8 @@ export default function AboutSection() {
               <span className="tag" key={tag}>{tag}</span>
             ))}
           </div>
-        </article>
-        <article className="glass-panel rounded-2xl p-6 sm:p-8">
+        </Reveal>
+        <Reveal as="article" className="glow-card glass-panel rounded-2xl p-6 sm:p-8" delay={150}>
           <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-cyan/20 bg-cyan/10 text-2xl text-cyan">
             <span aria-hidden="true" className="material-symbols-outlined">
               rocket_launch
@@ -57,7 +56,7 @@ export default function AboutSection() {
               <span className="tag" key={tag}>{tag}</span>
             ))}
           </div>
-        </article>
+        </Reveal>
       </div>
     </section>
   );

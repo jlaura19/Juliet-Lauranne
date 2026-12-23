@@ -9,8 +9,8 @@ export default {
         panel: "#111923",
         "panel-raised": "#17222e",
         line: "#283845",
-        cyan: "#57dff5",
-        violet: "#b49bff",
+        cyan: "rgb(var(--cyan) / <alpha-value>)",
+        violet: "rgb(var(--violet) / <alpha-value>)",
         muted: "#9aabb8",
       },
       fontFamily: {
@@ -18,7 +18,7 @@ export default {
         mono: ["JetBrains Mono", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 32px rgba(87, 223, 245, 0.13)",
+        glow: "0 0 32px rgb(var(--cyan) / 0.13)",
       },
     },
   },
