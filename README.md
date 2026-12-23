@@ -1,22 +1,41 @@
 # Juliet's Portfolio
 
-A responsive personal portfolio for showcasing software engineering interests, projects, skills, and learning milestones. It is built with React and Vite and uses a dark, terminal-inspired visual style.
+A responsive personal portfolio for a software engineering student in Nairobi. The whole site is one HTML file (`index.html`) with inline CSS and JavaScript, so there is no build step and nothing to install.
 
+The previous React + Vite version is kept on the `old-react-site` branch.
+
+## Structure
+
+```
+index.html              the site: pages, styles and scripts
+images/portrait.webp    illustrated portrait
+images/frames/          40 transparent frames for the turning portrait (f12 is the front pose)
+```
+
+## Pages
+
+The site uses hash routing: `#home`, `#about`, `#services`, `#contact` and `#project-<slug>`. Any other address shows the 404 page.
 
 ## Interactive features
 
-- **Live terminal** in the hero: type `help`, `whoami`, `skills`, `projects`, `sudo hire juliet`, or just ask a question. Up/Down recalls history and Tab completes.
-- **Decrypting headings** and scroll reveals on every section.
-- **Journey** shown as a filterable `git log` whose branch line draws as you scroll.
-- **Skills constellation**: hover or focus a star to see which public repos use it.
-- **Nairobi clock**, particle background and a line-drawn Nairobi skyline.
-- **Ctrl/⌘ + K** opens a command menu; the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) toggles hacker mode.
-- All motion respects the visitor's *reduce motion* setting.
+- **Turning portrait** in the hero: the head follows the cursor, eases back to the front when the cursor leaves, and the portrait, background name and project card move by different amounts. On phones, drag sideways to turn it; if it isn't touched, it turns once slowly on load.
+- **Motion**: intro sequence, vertical-strip page wipes, word-by-word reveals and sticky stacking service cards.
+- Everything respects the visitor's *reduce motion* setting, which shows the still front pose only.
 
-Profile content (journey, certifications, skills) lives in `src/data/profile.js`.
+## Run locally
 
-## External services and privacy
+Open `index.html` in a browser. For the portrait frames to load reliably, serve the folder instead, for example:
 
-- The projects section requests public repository data from GitHub in the visitor's browser. It needs an internet connection; GitHub may apply anonymous API rate limits. No GitHub token is required by this app.
-- Submitting either contact form opens a prefilled email draft in the visitor's default email app. The visitor reviews and sends it themselves.
-- No API keys or other secrets are needed for local development or building. Keep credentials and private configuration out of source control; `.env` files are ignored by Git.
+```
+python -m http.server 8000
+```
+
+then visit http://localhost:8000.
+
+## Deploy
+
+Any static host works (GitHub Pages, Netlify, Vercel): publish the repository root as-is, with no build command.
+
+## Privacy
+
+The contact forms open a prefilled email draft in the visitor's own email app; nothing is sent by the site itself. No API keys or secrets are needed.
