@@ -38,4 +38,7 @@ Any static host works (GitHub Pages, Netlify, Vercel): publish the repository ro
 
 ## Privacy
 
-The contact forms open a prefilled email draft in the visitor's own email app; nothing is sent by the site itself. No API keys or secrets are needed.
+- The contact forms open a prefilled email draft, addressed to the email shown on the Contact page, in the visitor's own email app; nothing is sent by the site itself.
+- The **Currently building** section asks the public GitHub API for the most recently pushed repositories, from the visitor's browser. It needs no token; if GitHub is unreachable or rate-limits the visitor (60 requests an hour), the section shows a link to the GitHub profile instead.
+- **Dark mode** follows the visitor's system setting until they use the toggle; their choice is stored in their browser's localStorage.
+- No API keys or secrets are needed.
